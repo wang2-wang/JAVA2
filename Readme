@@ -1,0 +1,11 @@
+顺序
+JedisTest(直连)——JedisConnectionFactory(连接池)——JedisTest(使用连接池)——
+application(SpringDataRedis配置)——
+SpringbootDaraRedis(注入RedisTemplate)——SpringbootDaraRedis(使用自定义RedisTemplate)——
+RedisConfig——RedisStringTest(使用StringRedisTemplate类)
+
+RedisTemplate序列化方案
+一：直接使用RedisTemplate，但Redis存储的内容不可读
+二：自定义RedisTemplate，修改RedisTemplate的序列化器为GenericJackson2JsonRedisSerializer
+    无需手动序列化，但Redis会多存入@class":"..."，占用内存
+三；使用StringRedisTemplate类，写入对象数据时需手动序列化和反序列化
